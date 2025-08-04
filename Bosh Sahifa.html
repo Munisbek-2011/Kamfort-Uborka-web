@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="Images/final-image.jpg">
+  <title>Kamfort Uborka Urganch</title>
+
+  <style>
+    /* Background with animated gradient */
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(-45deg, #74ebd5, #ACB6E5, #fbc2eb, #a6c0fe);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* HEADER */
+    header {
+      background: rgba(64, 224, 208, 0.9);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    header .left-buttons a button,
+    header .right-buttons a button {
+      font-size: 13px;
+      background-color: rgba(175, 238, 238, 0.9);
+      border: none;
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-right: 15px;
+      cursor: pointer;
+      color: #0b3954;
+      font-weight: bold;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    header .left-buttons a:last-child button,
+    header .right-buttons a:last-child button {
+      margin-right: 0;
+    }
+
+    header a button:hover {
+      background-color: #a6f0f0;
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(255,255,255,0.6);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      text-align: center;
+      padding: 80px 20px 50px;
+      color: #0b3954;
+    }
+
+    /* Typewriter animated text */
+    .welcome {
+      font-size: 60px;
+      font-weight: bold;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 5px solid #0b3954;
+      width: 0;
+      margin: 0 auto;
+      animation: typing 4s steps(20, end) forwards, blink 0.75s step-end infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 420px; }
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    /* Cleaning GIF */
+    .hero img {
+      margin-top: 40px;
+      width: 320px;
+      border-radius: 15px;
+      animation: fadeIn 2s ease-in-out, bounce 3s infinite;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* SERVICES SECTION */
+    .services {
+      background: rgba(255, 255, 153, 0.9);
+      text-align: center;
+      padding: 60px 20px;
+      backdrop-filter: blur(5px);
+    }
+
+    .services h2 {
+      font-size: 32px;
+      color: #0b3954;
+      margin-bottom: 30px;
+    }
+
+    .services ul {
+      list-style: none;
+      padding: 0;
+      text-align: left;
+      display: inline-block;
+      animation: slideIn 1.5s ease-out;
+    }
+
+    .services ul li {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 12px 0;
+      color: #333;
+      transition: 0.3s;
+    }
+
+    .services ul li:hover {
+      transform: translateX(10px);
+      color: #0b3954;
+    }
+
+    @keyframes slideIn {
+      0% { opacity: 0; transform: translateX(-50px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: rgba(127, 255, 0, 0.85);
+      text-align: center;
+      padding: 25px;
+      font-weight: bold;
+      backdrop-filter: blur(5px);
+    }
+
+    footer h3, footer h4, footer h5 {
+      margin: 5px 0;
+      color: #0b3954;
+    }
+    footer small a {
+      text-decoration: none;
+      color: blue;
+    }
+    footer small a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .welcome {
+        font-size: 40px;
+        width: 0;
+        animation: typing 4s steps(20, end) forwards, blink 0.75s step-end infinite;
+      }
+      .hero img {
+        width: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="left-buttons">
+      <a href="Bosh Sahifa.html"><button>Bosh sahifa</button></a>
+      <a href="https://www.instagram.com/komfort_uborka_urganch/"><button>Bizning Jamoa</button></a>
+      <a href="registration.html"><button>Ishlash Jarayoni</button></a>
+      <a href="Images/clean.gif"><button>Mijozlar</button></a>
+    </div>
+    <div class="right-buttons">
+      <a href="Bosh Sahifa.html"><button>Kirish</button></a>
+      <a href="registration.html"><button>Ro'yihatdan o'tish</button></a>
+      <a href="users.html"><button>Foydalanuvchilar</button></a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION with Typewriter Animation -->
+  <div class="hero">
+    <div class="welcome">Hush kelibsiz!</div>
+    <img src="Images/clean.gif" alt="Cleaning Animation">
+  </div>
+
+  <!-- SERVICES SECTION -->
+  <div class="services">
+    <h2>Bizning Xizmatlarimiz</h2>
+    <ul>
+      <li>Gilam yuvish</li>
+      <li>Parda-sarpo yuvish</li>
+      <li>Har-xil turdagi mebellar yuvish</li>
+      <li>Avtomobil yuvish</li>
+      <li>Generalnaya Uborka</li>
+      <li>Uy hizmati</li>
+      <li>Basseyn tozalash</li>
+    </ul>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <h3>Admin: Oybek Matyakubov</h3>
+    <h4>Call xizmati: Anahon Matyakubova</h4>
+    <h5>Websayt xizmati: Munisbek Rahimberganov</h5>
+    <br>
+    &copy; Hizmatlar litsenziyalangan<br>
+    <small><a href="mailto:munisbekrahimberganov@gmail.com">kamfortuborkaurganch@gmail.com</a></small>
+  </footer>
+
+</body>
+</html>

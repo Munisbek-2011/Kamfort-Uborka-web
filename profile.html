@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Ro'yhatdan o'tish</title>
+  <link rel="icon" type="image/jpg" href="Images/final-image.jpg">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .form-container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.15);
+      width: 350px;
+      text-align: center;
+    }
+    .form-container h1 {
+      margin-bottom: 20px;
+      color: #0b3954;
+    }
+    .form-container input, .form-container select {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    .form-container button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      background: #0b3954;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .form-container button:hover {
+      background: #1a5276;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h1>Ro'yhatdan o'tish</h1>
+    <input type="text" id="username" placeholder="Foydalanuvchi nomi" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Parol" required>
+    <input type="number" id="age" placeholder="Yoshingiz" min="1" max="120" required>
+    <select id="gender" required>
+      <option value="">Jinsingiz</option>
+      <option value="Erkak">Erkak</option>
+      <option value="Ayol">Ayol</option>
+    </select>
+    <input type="text" id="address" placeholder="Manzilingiz" required>
+    <button onclick="registerUser()">Ro'yhatdan o'tish</button>
+  </div>
+
+  <script>
+    function registerUser() {
+      const username = document.getElementById('username').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const age = document.getElementById('age').value.trim();
+      const gender = document.getElementById('gender').value;
+      const address = document.getElementById('address').value.trim();
+
+      if(username && email && password && age && gender && address) {
+        const userData = {
+          username, email, password, age, gender, address, avatar: "Images/default-avatar.png"
+        };
+
+        // Save as current user
+        localStorage.setItem('currentUser', username);
+
+        // Save to users list
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        
+        // Prevent duplicate usernames
+        if(users.some(u => u.username === username)) {
+          alert("Bu foydalanuvchi allaqachon mavjud!");
+          return;
+        }
+
+        users.push(userData);
+        localStorage.setItem('users', JSON.stringify(users));
+
+        // Redirect after successful registration
+        window.location.href = 'profile.html';
+      } else {
+        alert('Iltimos, barcha maydonlarni to\'ldiring!');
+      }
+    }
+  </script>
+
+</body>
+</html>

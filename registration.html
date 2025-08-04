@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ro'yhatdan o'tish</title>
+  <link rel="icon" type="image/jpg" href="Images/default-avatar.png" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .form-container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+      width: 360px;
+      text-align: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .form-container h1 {
+      margin-bottom: 20px;
+      color: #0b3954;
+    }
+    .form-container label {
+      display: block;
+      text-align: left;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #0b3954;
+    }
+    .form-container input,
+    .form-container select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    .form-container button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      background: #0b3954;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+    }
+    .form-container button:hover {
+      background: #1a5276;
+      transform: scale(1.02);
+    }
+    .file-input {
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h1>Ro'yhatdan o'tish</h1>
+    <form action="/register" method="POST" enctype="multipart/form-data">
+      <label for="username">Foydalanuvchi nomi</label>
+      <input type="text" id="username" name="username" placeholder="Foydalanuvchi nomi" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Email" required>
+
+      <label for="password">Parol</label>
+      <input type="password" id="password" name="password" placeholder="Parol" required>
+
+      <label for="age">Yoshingiz</label>
+      <input type="number" id="age" name="age" placeholder="Yoshingiz" min="1" max="120" required>
+
+      <label for="gender">Jinsingiz</label>
+      <select id="gender" name="gender" required>
+        <option value="">Jinsingiz</option>
+        <option value="Erkak">Erkak</option>
+        <option value="Ayol">Ayol</option>
+      </select>
+
+      <label for="address">Manzilingiz</label>
+      <input type="text" id="address" name="address" placeholder="Manzilingiz" required>
+
+      <label for="avatar" class="file-input">Avatar (ixtiyoriy)</label>
+      <input type="file" id="avatar" name="avatar" accept="image/*">
+
+      <button type="submit">Ro'yhatdan o'tish</button>
+    </form>
+  </div>
+
+</body>
+</html>
